@@ -55,3 +55,15 @@ int trusted (char *wrdst[], long results[], int amount) { // первый эле
 	}
 	return 0;
 }
+
+
+void finalstr (long results[], int amount, long key){
+	printf("Результирующая строка: ");
+	
+	for (int fn = 0; fn < amount; fn += 1) {
+		long code = results[fn] - key;
+		char letter = (char)code;
+		printf("%c", letter);
+	}
+	printf("\n");
+}
