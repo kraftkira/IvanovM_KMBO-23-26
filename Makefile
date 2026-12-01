@@ -11,10 +11,10 @@ calc.o: calc.c calc.h
 cmdcalc: main.o calc.o
 	$(cc) main.o calc.o -o cmdcalc
 
-run: cmdcalc clean
+run: cmdcalc`
 	./cmdcalc 41 + 33 111 - 8 -k 2
 
-primer: prakt1_prog_test.sh cmdcalc clean
+primer: prakt1_prog_test.sh cmdcalc
 	bash ./prakt1_prog_test.sh ./cmdcalc
 	
 clean:
