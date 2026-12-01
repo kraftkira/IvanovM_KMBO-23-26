@@ -46,8 +46,12 @@ int trusted (char *wrdst[], long results[], int amount) { // первый эле
 			return 4;
 		}
 	
-		   
+		if (strlen(wrdst[pos + 1]) != 1) {
+			printf("Неизвестный операнд, пр.: + | - | %% | *\n");
+			return 3;
+		}
 		char op = wrdst[pos + 1][0];
+
 		int status = calculate(left, op, right, &results[fn]); // тут типо вызывается функция калькулейт, в ней будет внутри вызван элемент массива результс, в который поместится ответ, и так с каждым
 		if (status != 0) {
 			return status;
